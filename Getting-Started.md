@@ -4,22 +4,22 @@
 
 #### Debian / Ubuntu 32 bit
 
-`aptitude install jq screen unzip`
+`aptitude install jq screen`
 
 #### Debian / Ubuntu 64 bit
 
-`aptitude install lib32gcc1 jq screen unzip`
+`aptitude install lib32gcc1 jq screen
 
 - RedHat and CentOS do not have "jq" in there repositories by default.
 - You will have to get it from another repository or manually install it.
 
 #### RedHat / CentOS 32 bit
 
-`yum install glibc libstdc++ jq screen unzip`
+`yum install glibc libstdc++ jq screen`
 
 #### RedHat / CentOS 64 bit
 
-`yum install glibc.i686 libstdc++.i686 jq screen unzip`
+`yum install glibc.i686 libstdc++.i686 jq screen`
 
 ## Setup Account
 
@@ -41,11 +41,11 @@
 
 `su - ssm`
 
-- Download and unzip SSM.
+- Download and Extract SSM.
 
-`wget https://github.com/bubylou/ssm/archive/master.zip`
+`wget https://github.com/bubylou/ssm/archive/master.tar.gz`
 
-`unzip master.zip`
+`tar xf master.tar.gz`
 
 - Change to the new directory and make the script executable.
 
