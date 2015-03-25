@@ -1,6 +1,7 @@
 ## Install Dependencies
 
-- Install all the dependencies for SteamCMD and SSM.
+Install all the dependencies for both SteamCMD and SSM. Debian Wheezy does not
+have jq in its repository but it is available in wheezy-backports.
 
 #### Debian / Ubuntu 32 bit
 
@@ -8,22 +9,22 @@
 
 #### Debian / Ubuntu 64 bit
 
-`aptitude install lib32gcc1 jq screen
+`aptitude install lib32gcc1 jq screen`
 
-- RedHat and CentOS do not have "jq" in there repositories by default.
-- You will have to get it from another repository or manually install it.
+RedHat and CentOS do not have "jq" in there repositories by default. You will
+have to get it from another repository or manually install it.
 
-#### RedHat / CentOS 32 bit
+#### CentOS / RedHat 32 bit
 
 `yum install glibc libstdc++ jq screen`
 
-#### RedHat / CentOS 64 bit
+#### CentOS / RedHat 64 bit
 
 `yum install glibc.i686 libstdc++.i686 jq screen`
 
 ## Setup Account
 
-- Create a unpriveleged user account to use for SSM.
+It is recommended to create a seperate user account for SSM.
 
 #### Debian / Ubuntu
 
@@ -35,36 +36,36 @@
 
 `passwd ssm`
 
-## Install SSM
-
-- Log in to the new account.
+Log in to the new user account.
 
 `su - ssm`
 
-- Download and Extract SSM.
+## Install SSM
+
+Download and Extract SSM.
 
 `wget https://github.com/bubylou/ssm/archive/master.tar.gz`
 
-`tar xf master.tar.gz`
+`tar xf master.tar.gz -C ssm`
 
-- Change to the new directory and make the script executable.
+Change to the new directory and make SSM executable.
 
-`cd ssm-master`
+`cd ssm`
 
 `chmod +x ssm.sh`
 
 ## Install Game
 
-- First install SteamCMD
+First install SteamCMD.
 
 `./ssm.sh setup`
 
-- Install a game
+Install a game of your choice.
 
 `./ssm.sh install <app>`
 
 ## Start Server
 
-- Now you can start the server.
+Now you can start the server.
 
 `./ssm.sh start <server>`
