@@ -46,11 +46,11 @@ Download and Extract SSM.
 
 `wget https://github.com/bubylou/ssm/archive/master.tar.gz`
 
-`tar xf master.tar.gz -C ssm`
+`tar xf master.tar.gz`
 
 Change to the new directory and make SSM executable.
 
-`cd ssm`
+`cd ssm-master`
 
 `chmod +x ssm.sh`
 
