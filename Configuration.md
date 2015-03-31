@@ -10,19 +10,6 @@ First is the `username` and `password` settings. Some application require that
 you log in to steam to show that you own there game. By default SSM uses the
 anonymous account which requires no password.
 ```
-rootdir="$( cd "$( dirname ${BASH_SOURCE[0]} )" && pwd )"
-backupdir="$rootdir/backup"
-config="$rootdir/config.json"
-gamedir="$rootdir/games"
-steamcmd="$rootdir"
-```
-Next are the file and directory settings. The `rootdir` is only used as a
-reference point for the rest of the settings. By default all files and
-directories are placed in same directory as SSM. The `backupdir` is where
-all the backups are placed and the `gamedir` is where all the application
-files are stored. `config` is SSM configuration file. `steamcmd` is where
-SteamCMD will be installed.
-```
 maxbackups=5
 maxwait=10
 verbose=false
@@ -33,10 +20,27 @@ backup again SSM will delete the oldest backup. The `maxwait` is the amount of
 time in seconds that SSM will wait for a server to start or stop before
 failing. The `verbose` option just sets whether or not SSM should have verbose
 ouput by default.
+```
+ssmdir="$( cd "$( dirname ${BASH_SOURCE[0]} )" && pwd )"
+steamcmddir="$ssmdir/steamcmd"
 
-## Game / Server Settings
+backupdir="$ssmdir/backup"
+gamedir="$ssmdir/games"
 
-Inside `config.json` is SSM's application and server settings.
+appjson="$ssmdir/applications.json"
+examplejson="$ssmdir/example.json"
+serverjson="$ssmdir/servers.json"
+```
+Next are the file and directory settings. The `ssmdir` is the directory that SSM
+was run in. By default all files and directories are placed in same directory as
+SSM. The `steamcmddir` is where SteamCMD is installed. The `backupdir` is where
+all backups are placed and the `gamedir` is where all the application files are
+stored. `appjson`, `examplejson`, and `serverjson` are all SSM configuration
+files.
+
+## Application Settings
+
+Inside `applictions.json` is SSM's application settings.
 ```
 "comment" : "Garrysmod",
 
@@ -55,7 +59,14 @@ exectued in order to start the server. Some applications also have a `dir`
 setting which is used to determine where `exec` is in relation to the
 applications root directory. This is only needed if it is not at the root of
 that application directory.
+
+## Server Settings
+
+Inside `example.json` is an example of SSM's server settings. Whenever SSM is
+used `example.json` is copied to `servers.json` but only if it does not already
+exist. You should only ever edit `servers.json`.
 ```
+"name" : "gmod",
 "servers" : {
     "gmod" : [
         "-game garrysmod",
@@ -64,7 +75,7 @@ that application directory.
         "+map gm_construct",
         "+host_workshop_collection",
         "-authkey",
-        "+hostname \"Example\"",
+        "+hostname \"Gmod\"",
         "-ip 0.0.0.0",
         "+clientport 27005",
         "+hostport 27015",
@@ -76,12 +87,14 @@ that application directory.
     ]
 }
 ```
-Next we have the server settings. Each server has a name followed by an array
-of arguments that are used when starting the server. Servers cannot share a
-name with any other servers in config file. They can have the same name as an
-application, which is the default. If you need to use quotes then make sure 
-you escape them with a backslash as show in the `+hostname` example.
+The `name` should match the application's `name` in `applications.json`. Each
+server has a name followed by an array of arguments that are used when starting
+the server. Servers cannot share a name with any other servers in config file.
+They can have the same name as an application, which is the default. If you need
+to use quotes then make sure you escape them with a backslash as show in the
+`+hostname` example.
 ```
+"name" : "gmod",
 "servers" : {
     "gmod1" : [
         "-game garrysmod",
