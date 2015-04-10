@@ -1,12 +1,14 @@
 ## Usage
 
-`./ssm.sh <command> [options] [<app> ...]`
+`./ssm.sh <command> [options] [<app|server>...]`
 
-## Options
+- `command` must come before any `app` or `server`.
+- `options` can be set anywhere. You can also use multiple options.
+- `app` can be either an application name or application id.
 
-`-d`
+## Application Commands
 
-- Debug server startup.
+#### Options
 
 `-f`
 
@@ -26,11 +28,11 @@
 
 `-v`
 
-- Make the output of the command more verbose.
+- Make the output of the command verbose.
 
-## Commands
+#### Commands
 
-`backup [options] <app|server> ...`
+`backup [options] <app|server>...`
 
 - Backup the selected application.
 
@@ -38,11 +40,7 @@
 
 - Backup all the installed applications.
 
-`console <server>`
-
-- Attach to the server's screen session.
-
-`install <app> ...`
+`install <app>...`
 
 - Install the selected application.
 
@@ -58,7 +56,7 @@
 
 - List all the installable applications.
 
-`remove [options] <app|server> ...`
+`remove [options] <app|server>...`
 
 - Deletes the files for the selected application.
 
@@ -66,15 +64,7 @@
 
 - Deletes the files for all your installed applications.
 
-`restart <server> ...`
-
-- Restart the selected server.
-
-`restart-all [<app|server> ...]`
-
-- Restart all servers.
-
-`restore [options] <app|server> ...`
+`restore [options] <app|server>...`
 
 - Restore the selected application from the newest backup.
 
@@ -86,27 +76,7 @@
 
 - Installs SteaCMD.
 
-`start [options] <server> ...`
-
-- Start the selected server.
-
-`start-all [<app|server> ...]`
-
-- Start all servers.
-
-`status [<app|server> ...]`
-
-- Check status of a server or all servers if none are specified.
-
-`stop <server> ...`
-
-- Stop a server.
-
-`stop-all [<app|server> ...]`
-
-- Stop all servers.
-
-`update [options] <app|server> ...`
+`update [options] <app|server>...`
 
 - Update the selected applications.
 
@@ -114,10 +84,60 @@
 
 - Update all the installed applications.
 
-`validate [options] <app|server> ...`
+`validate [options] <app|server>...`
 
 - Validate the selected application.
 
 `validate-all [options]`
 
 - Validate all the installed applications.
+
+## Server Commands
+
+#### Options
+
+`-d`
+
+- Debug a server start by having it start in the terminal rather then in a screen session.
+
+`-r`
+
+- While monitoring a server if it stops then start it back up.
+
+#### Commands
+
+`console <server>`
+
+- Attach to the server's screen session.
+
+`monitor [options] [<app|server>...]`
+
+- Monitor server's status or all servers if none are specified.
+
+`restart <server>...`
+
+- Restart the selected server.
+
+`restart-all [<app|server>...]`
+
+- Restart all servers.
+
+`start [options] <server>...`
+
+- Start the selected server.
+
+`start-all [<app|server>...]`
+
+- Start all servers.
+
+`status [<app|server>...]`
+
+- Check status of a server or all servers if none are specified.
+
+`stop <server>...`
+
+- Stop a server.
+
+`stop-all [<app|server>...]`
+
+- Stop all servers.
